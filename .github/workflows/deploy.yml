@@ -1,0 +1,17 @@
+name: Deploy to InfinityFree
+on:
+  push:
+    branches: [ main ]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ftpupload.net
+          username: if0_43743181
+          password: dDD3rW2bOxtTaK
+          server-dir: /htdocs/
+          local-dir: ./
